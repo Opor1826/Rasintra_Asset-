@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำนวณเปรียบเทียบ ค่าเช่า VS ผ่อนบ้าน/ที่ดิน - Rasintra Luxury Real Estate</title>
+  <meta name="description" content="เครื่องมือคำนวณเปรียบเทียบความคุ้มค่าระหว่างการเช่าบ้านกับการผ่อนบ้านและที่ดิน เพื่อสร้างกรรมสิทธิ์และมรดกให้ตัวเอง">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#" class="active">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale" style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px; font-size:0.85rem; padding:6px 18px;">FINANCIAL MINDSET TOOL</span>
+      <h1>คำนวณเปรียบเทียบ "ค่าเช่า VS ผ่อนบ้าน/ที่ดิน"</h1>
+      <p>วิเคราะห์เปรียบเทียบความคุ้มค่าระหว่างการจ่ายค่าเช่ารายเดือนกับการเปลี่ยนมาผ่อนบ้านและที่ดินเพื่อสร้างกรรมสิทธิ์สะสมมรดกให้ตัวเอง</p>
+    </div>
+  </div>
+
+  <!-- Calculator Main Section -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+      <div class="calc-container">
+        
+        <div class="calc-grid">
+          <div>
+            <h3 style="color:var(--text-dark); font-size:1.4rem; margin-bottom:20px;">ระบุข้อมูลเปรียบเทียบ</h3>
+            <div class="calc-form-group">
+              <label>ค่าเช่าบ้าน/ที่ดิน ที่จ่ายอยู่ต่อเดือน (บาท)</label>
+              <input type="text" id="rvb-monthly-rent" value="15,000" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>ระยะเวลาเปรียบเทียบ (ปี)</label>
+              <select id="rvb-years">
+                <option value="10">10 ปี</option>
+                <option value="15">15 ปี</option>
+                <option value="20" selected>20 ปี</option>
+                <option value="30">30 ปี</option>
+              </select>
+            </div>
+            <div class="calc-form-group">
+              <label>ประมาณการค่างวดผ่อนบ้านต่อเดือน (บาท)</label>
+              <input type="text" id="rvb-monthly-mortgage" value="16,500" oninput="formatInputCurrency(this)">
+            </div>
+            <button class="btn-gold" onclick="calculateRentVsBuy()" style="width:100%; justify-content:center; margin-top:15px;">
+              <i class="fas fa-calculator"></i> คำนวณผลการเปรียบเทียบ
+            </button>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:12px;">RENT VS BUY COMPARISON</span>
+              
+              <div class="calc-result-item" style="background:rgba(255,77,77,0.1); border:1px solid rgba(255,77,77,0.3); padding:18px; border-radius:10px; margin-bottom:15px;">
+                <span style="color:#ff6666; font-weight:600;">🔴 กรณี "จ่ายค่าเช่าต่อไป" (เสียเงินฟรีโดยไม่ได้ทรัพย์สิน):</span>
+                <h3 id="res-rvb-total-rent" style="color:#ff4d4d; font-size:2.2rem; margin-top:5px; text-shadow:0 2px 10px rgba(255,77,77,0.2);">฿3,600,000</h3>
+                <small style="color:#cccccc;">กรรมสิทธิ์ทรัพย์สินเมื่อครบสัญญา: <strong style="color:#ff6666;">0 บาท (เงินหายหมด)</strong></small>
+              </div>
+
+              <div class="calc-result-item" style="background:rgba(212,175,55,0.12); border:1px solid var(--gold-border); padding:18px; border-radius:10px; border-bottom:none;">
+                <span style="color:var(--gold-primary); font-weight:600;">🟢 กรณี "เปลี่ยนมาผ่อนบ้านและที่ดิน" กับ รสินทรา:</span>
+                <h3 id="res-rvb-total-mortgage" style="color:var(--gold-primary); font-size:2.2rem; margin-top:5px; text-shadow:0 2px 10px rgba(212,175,55,0.2);">฿3,960,000</h3>
+                <small style="color:#dddddd;">กรรมสิทธิ์ทรัพย์สินเมื่อครบสัญญา: <strong style="color:var(--gold-primary); font-size:1.05rem;">ได้บ้านและที่ดิน 100% (มีมูลค่าเพิ่มขึ้น)</strong></small>
+              </div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.3); padding:18px; border-radius:10px; margin-top:15px; font-size:0.95rem; color:#ffffff; line-height:1.6;">
+              <i class="fas fa-shield-halved" style="color:var(--gold-primary);"></i> <strong>สรุปผลลัพธ์:</strong> <span id="res-rvb-summary" style="color:#eeeeee;">ค่างวดผ่อนบ้านใกล้เคียงกับค่าเช่า แต่ทุกงวดที่คุณผ่อนคือการสร้างกรรมสิทธิ์สะสมมรดกให้ตัวเอง!</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณแยกหน้า</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateRentVsBuy();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasintra - ขายที่ดินเปล่า พร้อมแบบบ้านสไตล์ Luxury | รสินทรา</title>
+  <meta name="description"
+    content="Rasintra บริการขายที่ดินเปล่าทำเลศักยภาพ พร้อมแนะนำแบบบ้านหรูหราที่เหมาะกับที่ดิน พร้อมเครื่องมือคำนวณสินเชื่อ ยีลด์ และค่าโอนกรมที่ดิน">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale"
+                  style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university"
+                  style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line"
+                  style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark"
+                  style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Background Video -->
+  <section
+    style="position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:120px 20px 70px; overflow:hidden;">
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline
+      style="position:absolute; top:50%; left:50%; width:100%; height:100%; object-fit:cover; transform:translate(-50%, -50%); z-index:1; opacity:0.65;">
+      <source src="Video/Video1.mp4" type="video/mp4">
+    </video>
+    <!-- Overlay Gradient (Lighter & Cinematic) -->
+    <div
+      style="position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(180deg, rgba(15,15,17,0.45) 0%, rgba(15,15,17,0.75) 100%); z-index:1;">
+    </div>
+
+    <div style="max-width:920px; z-index:2;">
+      <!-- Top Rating Badge -->
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); border:1px solid rgba(212,175,55,0.4); padding:6px 18px; border-radius:30px; margin-bottom:20px;">
+        <span style="color:#d4af37; font-size:0.85rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+        <span style="color:#ffffff; font-size:0.85rem; font-weight:500;">RASINTRA LUXURY LAND & VILLA</span>
+      </div>
+
+      <h1 style="font-size:3.6rem; color:#fff; line-height:1.3; margin-bottom:30px; text-shadow:0 4px 20px rgba(0,0,0,0.8);">
+        เริ่มต้นชีวิตในบ้านที่ใช่<br>
+        <span class="gold-text">กับทำเลที่คุณเลือกได้</span>
+      </h1>
+
+      <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap; margin-bottom:45px;">
+        <a href="land.html" class="btn-gold" style="box-shadow:0 8px 25px rgba(184,134,11,0.4);"><i class="fas fa-map"></i> เลือกชมที่ดินทำเลศักยภาพ</a>
+        <a href="houses.html" class="btn-outline-gold" style="background:rgba(0,0,0,0.5); backdrop-filter:blur(8px);"><i class="fas fa-home"></i> เลือกชมแบบบ้านหรูหรา</a>
+        <a href="calc-mortgage.html" target="_blank" class="btn-red" style="box-shadow:0 8px 25px rgba(128,0,32,0.4);"><i class="fas fa-calculator"></i> คำนวณสินเชื่อ & ค่าโอน</a>
+      </div>
+
+      <!-- Trust Stats Bar -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:15px; background:rgba(15,15,17,0.7); backdrop-filter:blur(12px); border:1px solid rgba(212,175,55,0.35); padding:20px; border-radius:16px; max-width:800px; margin:0 auto; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+        <div>
+          <strong style="color:var(--gold-light); font-size:1.8rem; display:block; font-family:var(--font-heading);">12+</strong>
+          <span style="color:#cccccc; font-size:0.85rem;">แปลงที่ดินทำเลศักยภาพ</span>
+        </div>
+        <div style="border-left:1px solid rgba(255,255,255,0.15); border-right:1px solid rgba(255,255,255,0.15);">
+          <strong style="color:var(--gold-light); font-size:1.8rem; display:block; font-family:var(--font-heading);">6+</strong>
+          <span style="color:#cccccc; font-size:0.85rem;">แบบบ้านดีไซน์ระดับ Masterpiece</span>
+        </div>
+        <div>
+          <strong style="color:var(--gold-light); font-size:1.8rem; display:block; font-family:var(--font-heading);">100%</strong>
+          <span style="color:#cccccc; font-size:0.85rem;">เอกสารสิทธิ์ถูกต้องพร้อมโอน</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Showcase Section -->
+  <section style="padding:90px 0; background:var(--bg-primary);">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:50px;">
+        <span
+          style="color:var(--gold-primary); font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; font-weight:600;">VIDEO
+          PRESENTATION</span>
+        <h2 style="font-size:2.4rem; color:#fff; margin-top:5px;">สัมผัสประสบการณ์ทัศนียภาพสมบูรณ์แบบ</h2>
+        <p style="color:var(--text-muted);">รับชมภาพมุมสูงโดรนวิดีโอ 4K และดีไซน์บ้านตัวอย่างเพื่อสร้างแรงบันดาลใจ</p>
+      </div>
+
+      <div
+        style="position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--gold-border); box-shadow:var(--shadow-dark);">
+        <video style="width:100%; height:auto; display:block;" controls autoplay muted loop
+          poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+          <source src="Video/Video1.mp4" type="video/mp4">
+          เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mindset Conversion Section (Why Buy vs Rent) -->
+  <section style="padding:90px 0; background:var(--bg-secondary); border-top:1px solid rgba(184,134,11,0.15);">
+    <div class="container">
+      <div style="text-align:center; max-width:850px; margin:0 auto 55px;">
+        <span class="red-tag" style="margin-bottom:15px; font-size:0.85rem; padding:6px 18px;">FINANCIAL MINDSET FOR REAL ESTATE</span>
+        <h2 style="font-size:2.6rem; color:#1a1a1d; margin-top:10px; line-height:1.3;">
+          ทำไมคนรวยถึงเลือกซื้อบ้านและที่ดิน <br>
+          <span class="gold-text">แต่บางคนเลือกเช่าไปตลอด?</span>
+        </h2>
+        <p style="color:var(--text-muted); font-size:1.1rem; margin-top:15px; line-height:1.8;">
+          หลายคนคิดว่าบ้านเป็นเพียงแค่ที่อยู่อาศัย... แต่จริงๆ แล้ว <strong>"บ้านและที่ดินคือทรัพย์สิน"</strong> ที่สร้างโอกาสและความมั่งคั่งทางการเงินให้กับคุณและครอบครัวในระยะยาว
+        </p>
+      </div>
+
+      <!-- 4 Value Pillars with Illustrative Images -->
+      <div class="grid-2" style="gap:25px; margin-bottom:50px;">
+
+        <!-- Topic 1: Mortgage Collateral / Bank -->
+        <div style="background:#ffffff; border:1px solid rgba(184,134,11,0.25); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.04); display:flex; flex-direction:column; transition:var(--transition);" class="card">
+          <div style="height:190px; position:relative; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="ใช้เป็นหลักประกันสินเชื่อ" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;">
+            <div style="position:absolute; top:15px; left:15px; width:48px; height:48px; background:var(--red-gradient); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; box-shadow:0 4px 15px rgba(128,0,32,0.4);">
+              <i class="fas fa-landmark"></i>
+            </div>
+          </div>
+          <div style="padding:22px 25px;">
+            <h3 style="color:#1a1a1d; font-size:1.25rem; margin-bottom:8px;">1. ใช้เป็นหลักประกันสินเชื่อ</h3>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">เป็นหลักประกันพรีเมียม เพิ่มสภาพคล่องและขอวงเงินสินเชื่อเพื่อขยายโอกาสทางธุรกิจเมื่อยามจำเป็น</p>
+          </div>
+        </div>
+
+        <!-- Topic 2: Land Value Appreciation -->
+        <div style="background:#ffffff; border:1px solid rgba(184,134,11,0.25); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.04); display:flex; flex-direction:column; transition:var(--transition);" class="card">
+          <div style="height:190px; position:relative; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80" alt="มูลค่ามีโอกาสเพิ่มขึ้นตามเวลา" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;">
+            <div style="position:absolute; top:15px; left:15px; width:48px; height:48px; background:var(--red-gradient); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; box-shadow:0 4px 15px rgba(128,0,32,0.4);">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </div>
+          <div style="padding:22px 25px;">
+            <h3 style="color:#1a1a1d; font-size:1.25rem; margin-bottom:8px;">2. มูลค่ามีโอกาสเพิ่มขึ้นตามเวลา</h3>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">ที่ดินในทำเลศักยภาพสูงมีแต่จะเติบโตและปรับตัวสูงขึ้น ชนะอัตราเงินเฟ้ออย่างยั่งยืน</p>
+          </div>
+        </div>
+
+        <!-- Topic 3: Inheritance for Family -->
+        <div style="background:#ffffff; border:1px solid rgba(184,134,11,0.25); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.04); display:flex; flex-direction:column; transition:var(--transition);" class="card">
+          <div style="height:190px; position:relative; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="ส่งต่อเป็นมรดกให้ลูกหลาน" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;">
+            <div style="position:absolute; top:15px; left:15px; width:48px; height:48px; background:var(--red-gradient); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; box-shadow:0 4px 15px rgba(128,0,32,0.4);">
+              <i class="fas fa-users-rays"></i>
+            </div>
+          </div>
+          <div style="padding:22px 25px;">
+            <h3 style="color:#1a1a1d; font-size:1.25rem; margin-bottom:8px;">3. ส่งต่อเป็นมรดกให้ลูกหลาน</h3>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">เปลี่ยนค่างวดชำระรายเดือนให้กลายเป็นรากฐานความมั่งคั่ง ส่งมอบเป็นมรดกอันทรงคุณค่าให้ทายาท</p>
+          </div>
+        </div>
+
+        <!-- Topic 4: Long-term Security & Ownership -->
+        <div style="background:#ffffff; border:1px solid rgba(184,134,11,0.25); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.04); display:flex; flex-direction:column; transition:var(--transition);" class="card">
+          <div style="height:190px; position:relative; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="สร้างความมั่นคงในชีวิตระยะยาว" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;">
+            <div style="position:absolute; top:15px; left:15px; width:48px; height:48px; background:var(--red-gradient); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; box-shadow:0 4px 15px rgba(128,0,32,0.4);">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+          </div>
+          <div style="padding:22px 25px;">
+            <h3 style="color:#1a1a1d; font-size:1.25rem; margin-bottom:8px;">4. สร้างความมั่นคงในชีวิตระยะยาว</h3>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">เพราะทุกงวดที่ผ่อน คือการค่อยๆ สร้าง <strong>"กรรมสิทธิ์"</strong> ในทรัพย์สินของตัวเองอย่างแท้จริง</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rent vs Buy Callout Box -->
+      <div style="background:linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border:1px solid var(--gold-border); padding:35px; border-radius:20px; text-align:center; box-shadow:0 6px 20px rgba(0,0,0,0.04);">
+        <h3 style="color:#1a1a1d; font-size:1.6rem; margin-bottom:12px;">คุณล่ะ... ตอนนี้กำลัง <span style="color:var(--red-bright); font-weight:700;">"เช่า"</span> หรือ <span style="color:var(--gold-primary); font-weight:700;">"ผ่อนบ้าน"</span> ของตัวเอง?</h3>
+        <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:25px;">
+          ถ้าค่างวดผ่อนบ้านใกล้เคียงหรือถูกกว่าค่าเช่า การซื้อบ้านและที่ดินคือทางเลือกที่คุ้มค่าที่สุดสำหรับคุณ
+        </p>
+        <a href="calc-rent-vs-buy.html" target="_blank" class="btn-red" style="font-size:1rem; padding:14px 32px;">
+          <i class="fas fa-calculator"></i> คำนวณเปรียบเทียบ ค่าเช่า VS ผ่อนบ้าน/ที่ดิน ฟรี
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlight Land & House Package Showcase -->
+  <section style="padding:90px 0; background:#f8f9fa; border-top:1px solid rgba(0,0,0,0.05); border-bottom:1px solid rgba(0,0,0,0.05);">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:45px; flex-wrap:wrap; gap:15px;">
+        <div>
+          <span style="color:var(--gold-primary); font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; font-weight:600;">FEATURED PROPERTIES</span>
+          <h2 style="font-size:2.4rem; color:#1a1a1d; margin-top:5px;">ที่ดินไฮไลท์พร้อมแบบบ้านที่เหมาะสม</h2>
+        </div>
+        <a href="land.html" class="btn-outline-gold">ดูที่ดินทั้งหมด <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="grid-3" id="home-featured-lands">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Financial Calculators Teaser Section -->
+  <section style="padding:90px 0; background:var(--bg-primary);">
+    <div class="container">
+      <div style="background:linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border:1px solid var(--gold-border); border-radius:20px; padding:50px 40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; box-shadow:0 10px 30px rgba(0,0,0,0.04);">
+        <div>
+          <span class="red-tag" style="margin-bottom:15px;">FINANCIAL & TAX TOOLS</span>
+          <h2 style="font-size:2.4rem; color:#1a1a1d; margin-bottom:15px;">วางแผนการเงิน & คำนวณค่าโอนอ้างอิงกรมที่ดิน</h2>
+          <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:25px; line-height:1.8;">
+            ช่วยให้คุณและนักลงทุนตัดสินใจได้อย่างแม่นยำ ด้วยเครื่องมือคำนวณค่างวดผ่อนธนาคารรายเดือน, คำนวณผลตอบแทนการลงทุน Yield (Gross/Net Yield) และคำนวณประมาณการค่าโอนอ้างอิงกรมที่ดิน
+          </p>
+          <div style="display:flex; gap:15px; flex-wrap:wrap;">
+            <a href="calc-mortgage.html" target="_blank" class="btn-gold"><i class="fas fa-calculator"></i> คำนวณค่าผ่อน</a>
+            <a href="calc-yield.html" target="_blank" class="btn-outline-gold"><i class="fas fa-chart-line"></i> คำนวณ Yield</a>
+            <a href="calc-transfer.html" target="_blank" class="btn-red"><i class="fas fa-file-invoice-dollar"></i> คำนวณค่าโอน</a>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div style="background:#ffffff; border:1px solid rgba(184,134,11,0.25); padding:25px; border-radius:12px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.03);">
+            <i class="fas fa-university" style="font-size:2rem; color:var(--gold-primary); margin-bottom:12px;"></i>
+            <h4 style="color:#1a1a1d; font-size:1.1rem;">ผ่อนชำระธนาคาร</h4>
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">คำนวณค่างวดต่อเดือน และดอกเบี้ยสะสม</p>
+          </div>
+          <div style="background:#ffffff; border:1px solid rgba(184,134,11,0.25); padding:25px; border-radius:12px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.03);">
+            <i class="fas fa-coins" style="font-size:2rem; color:var(--gold-primary); margin-bottom:12px;"></i>
+            <h4 style="color:#1a1a1d; font-size:1.1rem;">Yield นักลงทุน</h4>
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">อัตราตอบแทนค่าเช่า และระยะคืนทุน</p>
+          </div>
+          <div style="background:#ffffff; border:1px solid rgba(128,0,32,0.25); padding:25px; border-radius:12px; text-align:center; grid-column: span 2; box-shadow:0 4px 15px rgba(0,0,0,0.03);">
+            <i class="fas fa-landmark" style="font-size:2rem; color:var(--red-bright); margin-bottom:12px;"></i>
+            <h4 style="color:#1a1a1d; font-size:1.1rem;">ค่าธรรมเนียมโอนกรมที่ดิน</h4>
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">ค่าโอน 2%, ภาษีธุรกิจเฉพาะ 3.3%, อากรแสตมป์ 0.5% และภาษีหัก ณ ที่จ่าย</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Container -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div id="modal-body-content">
+        <!-- Dynamic content via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณการเงิน</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:#ffffff; font-size:0.95rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Render top 3 featured lands on home page
+      document.addEventListener('DOMContentLoaded', () => {
+        const featuredContainer = document.getElementById('home-featured-lands');
+        if (featuredContainer && typeof RASINTRA_LANDS !== 'undefined') {
+          const featured = RASINTRA_LANDS.slice(0, 3);
+          featuredContainer.innerHTML = featured.map(land => `
+          <a href="land-detail.html?id=${land.id}" target="_blank" class="card" style="text-decoration:none;">
+            <div class="card-img-wrapper">
+              <img src="${land.image}" alt="${land.title}">
+              <span class="card-badge red-tag">${land.status}</span>
+              <div class="video-badge"><i class="fas fa-play-circle"></i> มีวิดีโอแนะนำ</div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">${land.title}</h3>
+              <p class="card-location"><i class="fas fa-map-marker-alt" style="color:var(--gold-primary);"></i> ${land.zone}</p>
+              <div class="card-specs">
+                <div class="card-spec-item">
+                  <span>ขนาดเนื้อที่</span>
+                  <strong>${land.size}</strong>
+                </div>
+                <div class="card-spec-item">
+                  <span>ราคา/ตร.วา</span>
+                  <strong>${land.pricePerSqWa}</strong>
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="card-price">${land.priceDisplay}</div>
+                <span class="btn-outline-gold" style="padding:6px 16px; font-size:0.85rem;">ดูรายละเอียด <i class="fas fa-chevron-right"></i></span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+        }
+      });
+    </script>
+</body>
+
+</html>

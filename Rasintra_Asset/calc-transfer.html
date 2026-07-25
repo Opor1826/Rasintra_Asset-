@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำนวณค่าใช้จ่ายการโอนกรรมสิทธิ์ กรมที่ดิน - Rasintra Luxury Real Estate</title>
+  <meta name="description" content="เครื่องมือคำนวณและแสดงใบสรุปค่าใช้จ่ายการโอนกรรมสิทธิ์ที่ดินและบ้าน ตามรูปแบบมาตรฐานของกรมที่ดิน">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Official Land Office Receipt Slip Styling */
+    .land-receipt-card {
+      background: #ffffff;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      font-family: 'Prompt', sans-serif;
+      color: #1a1a1d;
+    }
+    .land-receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #d4af37;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .land-receipt-header h3 {
+      font-size: 1.3rem;
+      color: #1a1a1d;
+      margin-bottom: 4px;
+    }
+    .land-receipt-header p {
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 0.93rem;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .receipt-row.highlight {
+      background: rgba(212,175,55,0.08);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .receipt-row .label {
+      color: #333;
+    }
+    .receipt-row .value {
+      font-weight: 600;
+      color: #1a1a1d;
+    }
+    .receipt-row .value.active-cost {
+      background: #d4f7dc;
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: #0d682a;
+    }
+    .receipt-total-box {
+      background: #e8f5e9;
+      border: 1px solid #81c784;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .receipt-total-box span {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1b5e20;
+    }
+    .receipt-total-box h2 {
+      font-size: 2.2rem;
+      color: #2e7d32;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#" class="active">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale" style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px; font-size:0.85rem; padding:6px 18px;">OFFICIAL LAND DEPARTMENT FORMULA</span>
+      <h1>คำนวณค่าใช้จ่ายการโอนกรรมสิทธิ์ กรมที่ดิน</h1>
+      <p>คำนวณค่าธรรมเนียมโอน, ภาษีธุรกิจเฉพาะ, ภาษีท้องถิ่น, อากรแสตมป์ และภาษีหัก ณ ที่จ่าย พร้อมจำลองใบสั่งในสำนักงานที่ดิน</p>
+    </div>
+  </div>
+
+  <!-- Calculator Main Section -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+      <div class="calc-container">
+        
+        <div class="calc-grid">
+          <div>
+            <h3 style="color:var(--text-dark); font-size:1.4rem; margin-bottom:20px;">ระบุข้อมูลสำหรับคำนวณ</h3>
+            <div class="calc-form-group">
+              <label>ราคาทุนทรัพย์จดทะเบียน / ราคาซื้อขายจริง (บาท)</label>
+              <input type="text" id="trans-actual" value="5,700,000" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>ราคาประเมินจากกรมที่ดิน (บาท)</label>
+              <input type="text" id="trans-appraised" value="3,798,800" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>ระยะเวลาที่ถือครองอสังหาริมทรัพย์ (ปี)</label>
+              <select id="trans-years">
+                <option value="1" selected>1 ปี</option>
+                <option value="2">2 ปี</option>
+                <option value="3">3 ปี</option>
+                <option value="4">4 ปี</option>
+                <option value="5">5 ปีขึ้นไป (หรือมีชื่อในทะเบียนบ้านเกิน 1 ปี)</option>
+              </select>
+            </div>
+            <div class="calc-form-group" style="display:flex; align-items:center; gap:10px; margin-top:15px; background:#f8f9fa; padding:12px; border-radius:8px; border:1px solid rgba(0,0,0,0.06);">
+              <input type="checkbox" id="trans-business-tax" style="width:auto;" checked>
+              <label for="trans-business-tax" style="margin-bottom:0; cursor:pointer; font-weight:500;">ถือครองน้อยกว่า 5 ปี (เสียภาษีธุรกิจเฉพาะ 3% + ภาษีท้องถิ่น 10% = 3.3%)</label>
+            </div>
+            <button class="btn-red" onclick="calculateTransferFee()" style="width:100%; justify-content:center; margin-top:15px;">
+              <i class="fas fa-calculator"></i> คำนวณใบสรุปกรมที่ดิน
+            </button>
+          </div>
+
+          <!-- Official Land Office Receipt Slip Format (Matching Image 3) -->
+          <div class="land-receipt-card">
+            <div class="land-receipt-header">
+              <h3>สำนักงานที่ดิน (จำลองใบสั่งในสำนักงานที่ดิน)</h3>
+              <p>ใบสรุปประมาณการค่าใช้จ่ายการโอนกรรมสิทธิ์อสังหาริมทรัพย์</p>
+            </div>
+
+            <div class="receipt-row highlight">
+              <span class="label">ราคาทุนทรัพย์จดทะเบียน (ราคาซื้อขาย) :</span>
+              <span class="value" id="disp-trans-actual">5,700,000.00 บาท</span>
+            </div>
+            <div class="receipt-row highlight" style="margin-bottom:15px;">
+              <span class="label">ราคาประเมินกรมที่ดิน :</span>
+              <span class="value" id="disp-trans-appraised">3,798,800.40 บาท</span>
+            </div>
+
+            <!-- Itemized breakdown exactly matching Image 3 -->
+            <div class="receipt-row">
+              <span class="label">ค่าธรรมเนียม (2% ของราคาประเมิน) :</span>
+              <span class="value active-cost" id="rec-fee">75,976.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ภาษีเงินได้บุคคลธรรมดา (หัก ณ ที่จ่าย) :</span>
+              <span class="value active-cost" id="rec-withholding">30,391.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ภาษีเงินได้นิติบุคคล :</span>
+              <span class="value">0.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ภาษีธุรกิจเฉพาะ (SBT 3%) :</span>
+              <span class="value active-cost" id="rec-sbt">171,000.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">รายได้ส่วนท้องถิ่น (10% ของ SBT) :</span>
+              <span class="value active-cost" id="rec-local">17,100.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">อากรแสตมป์ (ตัวเงิน 0.5%) :</span>
+              <span class="value" id="rec-stamp-cash">0.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ค่าอากรแสตมป์ (ดวง) :</span>
+              <span class="value" id="rec-stamp-stamp">0.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">อากรแสตมป์ (ปก.37) :</span>
+              <span class="value active-cost" id="rec-pok37">15.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ค่าคำขอ :</span>
+              <span class="value active-cost" id="rec-req-fee">15.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ค่ามอบอำนาจ :</span>
+              <span class="value" id="rec-poa-fee">0.00 บาท</span>
+            </div>
+            <div class="receipt-row">
+              <span class="label">ค่าพยาน :</span>
+              <span class="value active-cost" id="rec-witness-fee">20.00 บาท</span>
+            </div>
+
+            <!-- Grand Total -->
+            <div class="receipt-total-box">
+              <span>สรุปค่าใช้จ่ายรวมทั้งสิ้น :</span>
+              <h2 id="rec-grand-total">294,517.00 บาท</h2>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณแยกหน้า</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateTransferFee();
+    });
+  </script>
+</body>
+</html>

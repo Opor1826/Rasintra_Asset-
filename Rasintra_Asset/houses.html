@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คอลเลกชันแบบบ้านหรูหรา - Rasintra Luxury Villa Collection</title>
+  <meta name="description" content="คอลเลกชันแบบบ้านหรูหรา ออกแบบเฉพาะโดยสถาปนิกชั้นนำ เพื่อการปลูกสร้างบนที่ดินเปล่าศักยภาพสูง">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html" class="active">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale" style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px;">ARCHITECTURAL MASTERPIECES</span>
+      <h1>คอลเลกชันแบบบ้านหรูหรา</h1>
+      <p>รังสรรค์แบบบ้านด้วยสถาปัตยกรรมระดับพรีเมียม ตอบโจทย์ไลฟ์สไตล์การอยู่อาศัยที่สมบูรณ์แบบ ออกแบบให้สามารถสร้างลงบนที่ดินได้อย่างลงตัว</p>
+    </div>
+  </section>
+
+  <!-- Main House Gallery Section -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+
+      <!-- Filter Bar for House Designs -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-filter" style="color:var(--gold-primary);"></i> สไตล์บ้าน:</label>
+          <select id="filter-house-style" class="filter-select" onchange="renderHouseGrid()">
+            <option value="all">ทุกสไตล์</option>
+            <option value="Modern Luxury">Modern Luxury</option>
+            <option value="Contemporary">Contemporary Tropical</option>
+            <option value="Nordic">Nordic</option>
+            <option value="Minimalist">Minimalist</option>
+            <option value="European">European Classic</option>
+            <option value="Zen">Modern Zen</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-coins" style="color:var(--gold-primary);"></i> งบประมาณสร้างบ้าน:</label>
+          <select id="filter-house-price" class="filter-select" onchange="renderHouseGrid()">
+            <option value="all">ทุกช่วงราคา</option>
+            <option value="0-1">ต่ำกว่า 1 ล้านบาท</option>
+            <option value="1-5">1 - 5 ล้านบาท</option>
+            <option value="5-10">5 - 10 ล้านบาท</option>
+            <option value="10-1000">10 ล้านบาทขึ้นไป</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-sort-amount-down" style="color:var(--gold-primary);"></i> เรียงราคา:</label>
+          <select id="filter-house-sort" class="filter-select" onchange="renderHouseGrid()">
+            <option value="default">ปกติ</option>
+            <option value="price-asc">ราคา: น้อยไปมาก</option>
+            <option value="price-desc">ราคา: มากไปน้อย</option>
+          </select>
+        </div>
+
+        <div style="color:var(--gold-primary); font-size:0.95rem; font-weight:600;" id="house-count-label">
+          แสดงแบบบ้านทั้งหมด 6 แบบ
+        </div>
+      </div>
+
+      <!-- 6 House Designs Grid Gallery -->
+      <div class="grid-3" id="house-grid-container">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal Container -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div id="modal-body-content">
+        <!-- House Detail Dynamic Modal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณการเงิน</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:#ffffff; font-size:0.95rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function renderHouseGrid() {
+      const container = document.getElementById('house-grid-container');
+      const styleFilter = document.getElementById('filter-house-style').value;
+      const priceFilter = document.getElementById('filter-house-price').value;
+      const sortFilter = document.getElementById('filter-house-sort').value;
+      const countLabel = document.getElementById('house-count-label');
+
+      if (!container || typeof RASINTRA_HOUSES === 'undefined') return;
+
+      let list = [...RASINTRA_HOUSES];
+
+      if (styleFilter !== 'all') {
+        list = list.filter(h => h.style.includes(styleFilter));
+      }
+
+      if (priceFilter !== 'all') {
+        const [minStr, maxStr] = priceFilter.split('-');
+        const minVal = parseFloat(minStr) * 1000000;
+        const maxVal = parseFloat(maxStr) * 1000000;
+        list = list.filter(h => h.price >= minVal && h.price <= maxVal);
+      }
+
+      if (sortFilter === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (sortFilter === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      countLabel.innerText = `แสดงแบบบ้านทั้งหมด ${list.length} แบบ`;
+
+      container.innerHTML = list.map(house => `
+        <a href="house-detail.html?id=${house.id}" target="_blank" class="card" style="text-decoration:none;">
+          <div class="card-img-wrapper" style="height:260px;">
+            <img src="${house.image}" alt="${house.name}">
+            <span class="card-badge red-tag">${house.style}</span>
+            <div class="video-badge"><i class="fas fa-cube"></i> แปลนบ้าน & ฟังก์ชัน</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">${house.name}</h3>
+            <p style="color:var(--gold-primary); font-size:0.9rem; margin-bottom:12px;">พื้นที่ใช้สอย ${house.area}</p>
+            <div class="card-specs">
+              <div class="card-spec-item">
+                <span>ห้องนอน</span>
+                <strong>${house.bedrooms} ห้อง</strong>
+              </div>
+              <div class="card-spec-item">
+                <span>ห้องน้ำ</span>
+                <strong>${house.bathrooms} ห้อง</strong>
+              </div>
+              <div class="card-spec-item">
+                <span>ที่จอดรถ</span>
+                <strong>${house.parking} คัน</strong>
+              </div>
+            </div>
+            <div class="card-footer" style="margin-top:15px;">
+              <div>
+                <span style="font-size:0.8rem; color:var(--text-muted); display:block;">เริ่มต้นสร้าง</span>
+                <div class="card-price" style="font-size:1.3rem;">${house.priceDisplay}</div>
+              </div>
+              <span class="btn-gold" style="padding:6px 16px; font-size:0.85rem;">ดูแปลน & รายละเอียด</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHouseGrid();
+
+      // Check URL params
+      const urlParams = new URLSearchParams(window.location.search);
+      const houseId = urlParams.get('id');
+      if (houseId) {
+        setTimeout(() => openHouseDetail(houseId), 300);
+      }
+    });
+  </script>
+</body>
+</html>

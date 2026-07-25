@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายการที่ดินเปล่าทำเลศักยภาพ - Rasintra Luxury Land</title>
+  <meta name="description" content="คอลเลกชันที่ดินเปล่าศักยภาพสูง พร้อมข้อมูลรายละเอียด วิดีโอแนะนำ และแบบบ้านที่เหมาะสมสำหรับแต่ละแปลง">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html" class="active">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale" style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px;">PRIME LOCATION COLLECTION</span>
+      <h1>รายการที่ดินเปล่าทำเลศักยภาพ</h1>
+      <p>คัดสรรที่ดินแปลงสวยในทำเลศักยภาพสูง เหมาะสำหรับการปลูกสร้างคฤหาสน์หรูและที่อยู่อาศัยส่วนตัว พร้อมแนะนำแบบบ้านที่เหมาะสมสำหรับแต่ละแปลง</p>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-filter" style="color:var(--gold-primary);"></i> กรองตามทำเล:</label>
+          <select id="filter-zone" class="filter-select" onchange="renderLandGrid()">
+            <option value="all">ทุกทำเล</option>
+            <option value="ราชพฤกษ์ - นนทบุรี">ราชพฤกษ์ - นนทบุรี</option>
+            <option value="บางนา - ตราด กม.15">บางนา - ตราด</option>
+            <option value="กรุงเทพกรีฑา ตัดใหม่">กรุงเทพกรีฑา</option>
+            <option value="บรมราชชนนี - ปิ่นเกล้า">บรมราชชนนี - ปิ่นเกล้า</option>
+            <option value="เขาใหญ่ - ปากช่อง">เขาใหญ่ - ปากช่อง</option>
+            <option value="รามอินทรา - ประดิษฐ์มนูธรรม">รามอินทรา</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-coins" style="color:var(--gold-primary);"></i> ช่วงราคาที่ดิน:</label>
+          <select id="filter-price-range" class="filter-select" onchange="renderLandGrid()">
+            <option value="all">ทุกช่วงราคา</option>
+            <option value="0-1">ต่ำกว่า 1 ล้านบาท</option>
+            <option value="1-5">1 - 5 ล้านบาท</option>
+            <option value="5-10">5 - 10 ล้านบาท</option>
+            <option value="10-1000">10 ล้านบาทขึ้นไป</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-sort-amount-down" style="color:var(--gold-primary);"></i> เรียงตามราคา:</label>
+          <select id="filter-sort" class="filter-select" onchange="renderLandGrid()">
+            <option value="default">ปกติ</option>
+            <option value="price-asc">ราคา: น้อยไปมาก</option>
+            <option value="price-desc">ราคา: มากไปน้อย</option>
+          </select>
+        </div>
+
+        <div style="color:var(--gold-primary); font-size:0.95rem; font-weight:600;" id="land-count-label">
+          แสดงที่ดินทั้งหมด
+        </div>
+      </div>
+
+      <!-- 12 Land Grid Gallery -->
+      <div class="grid-3" id="land-grid-container">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal Container -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div id="modal-body-content">
+        <!-- Dynamic detail modal with 3 recommended houses -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณการเงิน</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:#ffffff; font-size:0.95rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function renderLandGrid() {
+      const container = document.getElementById('land-grid-container');
+      const zoneFilter = document.getElementById('filter-zone').value;
+      const priceRangeFilter = document.getElementById('filter-price-range').value;
+      const sortFilter = document.getElementById('filter-sort').value;
+      const countLabel = document.getElementById('land-count-label');
+
+      if (!container || typeof RASINTRA_LANDS === 'undefined') return;
+
+      let list = [...RASINTRA_LANDS];
+
+      if (zoneFilter !== 'all') {
+        list = list.filter(l => l.zone.includes(zoneFilter));
+      }
+
+      if (priceRangeFilter !== 'all') {
+        const [minStr, maxStr] = priceRangeFilter.split('-');
+        const minVal = parseFloat(minStr) * 1000000;
+        const maxVal = parseFloat(maxStr) * 1000000;
+        list = list.filter(l => l.price >= minVal && l.price <= maxVal);
+      }
+
+      if (sortFilter === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (sortFilter === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      countLabel.innerText = `แสดงที่ดินทั้งหมด ${list.length} แปลง`;
+
+      container.innerHTML = list.map(land => `
+        <a href="land-detail.html?id=${land.id}" target="_blank" class="card" style="text-decoration:none;">
+          <div class="card-img-wrapper">
+            <img src="${land.image}" alt="${land.title}">
+            <span class="card-badge red-tag">${land.status}</span>
+            <div class="video-badge"><i class="fas fa-play-circle"></i> ภาพ & วิดีโอ</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">${land.title}</h3>
+            <p class="card-location"><i class="fas fa-map-marker-alt" style="color:var(--gold-primary);"></i> ${land.zone}</p>
+            <div class="card-specs">
+              <div class="card-spec-item">
+                <span>ขนาดเนื้อที่</span>
+                <strong>${land.size}</strong>
+              </div>
+              <div class="card-spec-item">
+                <span>ราคาเฉลี่ย</span>
+                <strong>${land.pricePerSqWa}</strong>
+              </div>
+            </div>
+            <div style="background:rgba(212,175,55,0.08); padding:8px 12px; border-radius:6px; margin-bottom:15px; font-size:0.8rem; color:#d4af37;">
+              <i class="fas fa-home"></i> แนะนำแบบบ้านเหมาะสม 3 ดีไซน์
+            </div>
+            <div class="card-footer">
+              <div class="card-price">${land.priceDisplay}</div>
+              <span class="btn-gold" style="padding:6px 16px; font-size:0.85rem;">ดูรายละเอียดที่ดิน</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLandGrid();
+
+      // Check if URL has land id param
+      const urlParams = new URLSearchParams(window.location.search);
+      const landId = urlParams.get('id');
+      if (landId) {
+        setTimeout(() => openLandDetail(landId), 300);
+      }
+    });
+  </script>
+</body>
+</html>

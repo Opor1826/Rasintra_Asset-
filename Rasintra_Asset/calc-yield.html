@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำนวณอัตราผลตอบแทนจากการปล่อยเช่า (Rental Yield) - Rasintra Luxury Real Estate</title>
+  <meta name="description" content="เครื่องมือคำนวณ Rental Yield (Gross/Net Yield) ระยะเวลาคืนทุน และคำนวณหาราคาซื้อสูงสุดที่เหมาะสมสำหรับนักลงทุน">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#" class="active">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale" style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px; font-size:0.85rem; padding:6px 18px;">INVESTMENT YIELD CALCULATOR</span>
+      <h1>คำนวณอัตราผลตอบแทนจากการปล่อยเช่า (Rental Yield)</h1>
+      <p>คำนวณ Gross/Net Yield, ระยะเวลาคืนทุน (Payback Period) และคำนวณหาราคาซื้อสูงสุดที่คุ้มค่ากับการลงทุน</p>
+    </div>
+  </div>
+
+  <!-- Calculator Main Section -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+      <div class="calc-container">
+
+        <!-- Yield Sub-mode Tabs (Top Position) -->
+        <div style="display:flex; gap:15px; margin-bottom:35px; border-bottom:1px solid rgba(0,0,0,0.08); padding-bottom:20px; flex-wrap:wrap;">
+          <button id="mode-btn-yield" class="btn-gold" style="padding:12px 28px; font-size:1rem; border-radius:30px;" onclick="switchYieldMode('calc-yield')">
+            <i class="fas fa-percentage"></i> 1. คำนวณหา % Rental Yield และระยะคืนทุน
+          </button>
+          <button id="mode-btn-price" class="btn-outline-gold" style="padding:12px 28px; font-size:1rem; border-radius:30px;" onclick="switchYieldMode('calc-price')">
+            <i class="fas fa-coins"></i> 2. คำนวณหาราคาซื้อสูงสุดที่เหมาะสม
+          </button>
+        </div>
+
+        <!-- Sub-mode 1: Calculate Yield (%) & Payback Period -->
+        <div class="calc-grid" id="yield-mode-1">
+          <div>
+            <h3 style="color:var(--text-dark); font-size:1.3rem; margin-bottom:20px;">คำนวณอัตราผลตอบแทนจากการปล่อยเช่า</h3>
+            <div class="calc-form-group">
+              <label>ราคาซื้อขายที่ดินพร้อมสิ่งปลูกสร้าง (บาท)</label>
+              <input type="text" id="yield-prop-price" value="2,000,000" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>ค่าเช่าคาดการณ์ต่อเดือน (บาท)</label>
+              <input type="text" id="yield-monthly-rent" value="15,000" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>ค่าใช้จ่าย/ค่าส่วนกลาง/ซ่อมแซม ต่อปี (บาท) <small style="color:var(--text-muted);">(ถ้ามี)</small></label>
+              <input type="text" id="yield-annual-exp" value="0" oninput="formatInputCurrency(this)">
+            </div>
+            <button class="btn-gold" onclick="calculateYield()" style="width:100%; justify-content:center; margin-top:15px;">
+              <i class="fas fa-calculator"></i> คำนวณ % Rental Yield
+            </button>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:12px;">RENTAL YIELD METRICS</span>
+              
+              <div class="calc-result-item">
+                <span>Gross Rental Yield (ขั้นต้นก่อนหักค่าใช้จ่าย)</span>
+                <h3 id="res-gross-yield" style="font-size:2.2rem; color:var(--gold-primary);">0.00 %</h3>
+                <div id="res-yield-badge" style="margin-top:8px; display:inline-block; padding:4px 12px; border-radius:15px; font-size:0.85rem; font-weight:600;">
+                  --
+                </div>
+              </div>
+
+              <div class="calc-result-item" style="border-bottom:none;">
+                <span>Net Rental Yield (สุทธิหลังหักค่าใช้จ่าย)</span>
+                <h3 id="res-net-yield" style="color:var(--gold-primary);">0.00 %</h3>
+              </div>
+
+              <div class="calc-breakdown-row">
+                <span>รายได้ค่าเช่ารวมต่อปี (12 เดือน):</span>
+                <strong id="res-annual-income" style="color:#ffffff;">฿180,000</strong>
+              </div>
+
+              <div class="calc-breakdown-row total">
+                <span>ระยะเวลาคืนทุนโดยประมาณ (Payback Period):</span>
+                <strong id="res-payback-years" style="color:var(--gold-primary); font-size:1.2rem;">0 ปี</strong>
+              </div>
+            </div>
+
+            <!-- Rating Scale Indicator -->
+            <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.3); padding:12px; border-radius:10px; margin-top:15px; font-size:0.85rem; color:#cccccc;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                <span>เกณฑ์ประเมิน Yield:</span>
+                <span style="color:#ffffff;">3-5%: ค่อนข้างต่ำ | 5-7%: เกณฑ์ดี | 7-9%+: ดีมาก</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-mode 2: Calculate Target Purchase Price -->
+        <div class="calc-grid" id="yield-mode-2" style="display:none;">
+          <div>
+            <h3 style="color:var(--text-dark); font-size:1.3rem; margin-bottom:20px;">คำนวณหาราคาซื้อสูงสุดตาม % Yield ที่ต้องการ</h3>
+            <div class="calc-form-group">
+              <label>ค่าเช่าคาดการณ์ต่อเดือน (บาท)</label>
+              <input type="text" id="target-monthly-rent" value="15,000" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>อัตรา Yield ที่ต้องการ (% ต่อปี)</label>
+              <input type="number" id="target-yield-pct" value="9" step="0.5">
+            </div>
+            <button class="btn-gold" onclick="calculateTargetPurchasePrice()" style="width:100%; justify-content:center; margin-top:15px;">
+              <i class="fas fa-calculator"></i> คำนวณหาราคาซื้อสูงสุด
+            </button>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:12px;">TARGET PURCHASE PRICE</span>
+              
+              <div class="calc-result-item" style="border-bottom:none;">
+                <span>ราคาซื้อสูงสุดที่ควรจ่าย (Max Purchase Price)</span>
+                <h3 id="res-target-max-price" style="color:var(--gold-primary); font-size:2.4rem;">฿2,000,000</h3>
+              </div>
+
+              <div class="calc-breakdown-row">
+                <span>รายได้ค่าเช่ารวมต่อปี (12 เดือน):</span>
+                <strong id="res-target-annual-rent" style="color:var(--text-dark);">฿180,000</strong>
+              </div>
+
+              <div class="calc-breakdown-row total">
+                <span>ระยะเวลาคืนทุนโดยประมาณ:</span>
+                <strong id="res-target-payback" style="color:var(--gold-primary); font-size:1.2rem;">11.1 ปี</strong>
+              </div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid var(--gold-border); padding:15px; border-radius:10px; margin-top:15px; font-size:0.9rem; color:#333; line-height:1.6;">
+              <i class="fas fa-lightbulb" style="color:var(--gold-primary);"></i> <strong>สรุปคำแนะนำ:</strong> <span id="res-target-summary">หากซื้อไม่เกิน 2,000,000 บาท และปล่อยเช่าได้ 15,000 บาท/เดือน จะได้ผลตอบแทนจากค่าเช่า 9% ต่อปี</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณแยกหน้า</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateYield();
+    });
+  </script>
+</body>
+</html>

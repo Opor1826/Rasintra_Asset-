@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำนวณผ่อนชำระสินเชื่อธนาคาร (ลดต้นลดดอก) - Rasintra Luxury Real Estate</title>
+  <meta name="description" content="คำนวณค่างวดผ่อนชำระธนาคารรายเดือนและดอกเบี้ยสะสมแบบลดต้นลดดอก (Effective Rate) พร้อมตารางผ่อนชำระทุกงวด">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="#" class="active">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-rent-vs-buy.html" target="_blank"><i class="fas fa-balance-scale" style="color:var(--gold-primary);"></i> 1. ค่าเช่า VS ผ่อนบ้าน/ที่ดิน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> 2. คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> 3. คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px; font-size:0.85rem; padding:6px 18px;">BANK MORTGAGE CALCULATOR</span>
+      <h1>คำนวณสินเชื่อกู้ผ่อนธนาคาร (ลดต้นลดดอก)</h1>
+      <p>คำนวณค่างวดผ่อนชำระรายเดือน ยอดดอกเบี้ยรวมตลอดสัญญา พร้อมเรียกดูและดาวน์โหลดตารางผ่อนชำระรายงวด</p>
+    </div>
+  </div>
+
+  <!-- Calculator Main Section -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+      <div class="calc-container">
+        
+        <div class="calc-grid">
+          <div>
+            <h3 style="color:var(--text-dark); font-size:1.4rem; margin-bottom:20px;">ระบุข้อมูลสินเชื่อกู้ซื้อที่ดิน/บ้าน</h3>
+            <div class="calc-form-group">
+              <label>วงเงินกู้ (บาท)</label>
+              <input type="text" id="loan-amount" value="3,000,000" oninput="formatInputCurrency(this)">
+            </div>
+            <div class="calc-form-group">
+              <label>อัตราดอกเบี้ยต่อปี (% ต่อปี)</label>
+              <input type="number" id="interest-rate" value="7.0" step="0.1">
+            </div>
+            <div class="calc-form-group">
+              <label>ระยะเวลากู้ (ปี)</label>
+              <select id="loan-term">
+                <option value="10">10 ปี (120 งวด)</option>
+                <option value="15">15 ปี (180 งวด)</option>
+                <option value="20" selected>20 ปี (240 งวด)</option>
+                <option value="25">25 ปี (300 งวด)</option>
+                <option value="30">30 ปี (360 งวด)</option>
+              </select>
+            </div>
+            <button class="btn-gold" onclick="calculateMortgage()" style="width:100%; justify-content:center; margin-top:10px;">
+              <i class="fas fa-calculator"></i> คำนวณยอดผ่อนชำระ
+            </button>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:10px;">ESTIMATED MONTHLY PAYMENT</span>
+              <div class="calc-result-item">
+                <span style="color:#cccccc;">ค่างวดผ่อนชำระต่อเดือน</span>
+                <h3 id="res-monthly-pay" style="color:var(--gold-primary); font-size:2.4rem;">฿0</h3>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>เงินต้นรวม:</span>
+                <strong id="res-total-principal" style="color:#ffffff;">฿0</strong>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>ดอกเบี้ยรวมตลอดสัญญา:</span>
+                <strong id="res-total-interest" style="color:var(--gold-primary);">฿0</strong>
+              </div>
+              <div class="calc-breakdown-row total">
+                <span>รวมยอดต้องชำระทั้งหมด:</span>
+                <strong id="res-total-payable" style="color:#ff4d4d; font-size:1.25rem;">฿0</strong>
+              </div>
+            </div>
+            <p style="color:#999999; font-size:0.8rem; margin-top:20px; text-align:center;">
+              *คำนวณดอกเบี้ยแบบลดต้นลดดอก (Effective Rate)
+            </p>
+          </div>
+
+          <!-- Amortization Schedule Table Section -->
+          <div style="grid-column: span 2; margin-top:30px; border-top:1px solid rgba(184,134,11,0.2); padding-top:25px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h4 style="font-size:1.2rem; color:var(--text-dark);">📊 ตารางผ่อนชำระสินเชื่อธนาคารแบบลดต้นลดดอก (ทุกงวด)</h4>
+                <p style="color:var(--text-muted); font-size:0.88rem;">แสดงการตัดเงินต้น ดอกเบี้ย และยอดเงินต้นคงเหลือในแต่ละงวด</p>
+              </div>
+              <button onclick="downloadMortgageCSV()" class="btn-outline-gold" style="padding:8px 18px; font-size:0.85rem;">
+                <i class="fas fa-file-excel"></i> ดาวน์โหลดตารางผ่อนชำระ (Excel/CSV)
+              </button>
+            </div>
+
+            <div style="max-height:380px; overflow-y:auto; border:1px solid var(--gold-border); border-radius:10px; background:#ffffff;">
+              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.9rem;">
+                <thead style="position:sticky; top:0; background:var(--bg-secondary); border-bottom:2px solid var(--gold-border); color:var(--text-dark);">
+                  <tr>
+                    <th style="padding:12px 15px;">งวดที่</th>
+                    <th style="padding:12px 15px;">ค่างวด (บาท)</th>
+                    <th style="padding:12px 15px; color:var(--red-accent);">ดอกเบี้ย (บาท)</th>
+                    <th style="padding:12px 15px; color:var(--gold-primary);">เงินต้นที่ชำระ (บาท)</th>
+                    <th style="padding:12px 15px;">เงินต้นคงเหลือ (บาท)</th>
+                  </tr>
+                </thead>
+                <tbody id="mortgage-schedule-tbody">
+                  <!-- Generated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณแยกหน้า</h4>
+          <ul>
+            <li><a href="calc-rent-vs-buy.html" target="_blank">1. ค่าเช่า VS ผ่อนบ้าน</a></li>
+            <li><a href="calc-mortgage.html" target="_blank">2. คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">3. คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">4. คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateMortgage();
+    });
+  </script>
+</body>
+</html>

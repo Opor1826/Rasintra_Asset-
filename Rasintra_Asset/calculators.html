@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ศูนย์คำนวณสินเชื่อ & ค่าโอนกรมที่ดิน - Rasintra Financial Suite</title>
+  <meta name="description" content="เครื่องมือคำนวณค่างวดผ่อนชำระกับธนาคาร คำนวณ Rental Yield สำหรับนักลงทุนอสังหาฯ และคำนวณประมาณการค่าโอนอ้างอิงกรมที่ดิน">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">RASINTRA<span>.</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก (Home)</a></li>
+        <li><a href="land.html">ที่ดิน (Land Properties)</a></li>
+        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li class="dropdown">
+          <a href="calculators.html" class="active">คำนวณสินเชื่อ <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="switchTab('mortgage')"><i class="fas fa-calculator" style="color:var(--gold-primary);"></i> คำนวณค่าผ่อนธนาคาร</a></li>
+            <li><a href="#" onclick="switchTab('yield')"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="#" onclick="switchTab('transfer')"><i class="fas fa-file-invoice-dollar" style="color:var(--gold-primary);"></i> คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px;">FINANCIAL & TAX CALCULATORS</span>
+      <h1>ศูนย์คำนวณสินเชื่อ & อัตราค่าโอนอสังหาริมทรัพย์</h1>
+      <p>เครื่องมือวางแผนทางการเงินที่แม่นยำ สำหรับการผ่อนชำระกับธนาคาร คำนวณผลตอบแทน Yield สำหรับนักลงทุน และประเมินภาระค่าโอนตามเกณฑ์กรมที่ดิน</p>
+    </div>
+  </section>
+
+  <!-- Calculator Main Content -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+
+      <div class="calc-container">
+        
+        <!-- Tab Navigation Buttons -->
+        <div class="calc-tabs">
+          <button class="calc-tab-btn active" id="btn-tab-rent-vs-buy" onclick="switchTab('rent-vs-buy')">
+            <i class="fas fa-balance-scale"></i> 1. คำนวณเปรียบเทียบ "ค่าเช่า VS ผ่อนบ้าน/ที่ดิน"
+          </button>
+          <button class="calc-tab-btn" id="btn-tab-mortgage" onclick="switchTab('mortgage')">
+            <i class="fas fa-university"></i> 2. คำนวณค่าผ่อนชำระกับธนาคาร
+          </button>
+          <button class="calc-tab-btn" id="btn-tab-yield" onclick="switchTab('yield')">
+            <i class="fas fa-chart-line"></i> 3. คำนวณ Yield สำหรับนักลงทุน
+          </button>
+          <button class="calc-tab-btn" id="btn-tab-transfer" onclick="switchTab('transfer')">
+            <i class="fas fa-landmark"></i> 4. คำนวณค่าโอนอ้างอิงกรมที่ดิน
+          </button>
+        </div>
+
+        <!-- Tab 0: Rent vs Buy Comparison Calculator -->
+        <div class="calc-grid" id="tab-rent-vs-buy">
+          <div>
+            <h3 style="color:#fff; font-size:1.3rem; margin-bottom:20px;">เปรียบเทียบความคุ้มค่า "ค่าเช่า" VS "ค่างวดผ่อนบ้าน"</h3>
+            <div class="calc-form-group">
+              <label>ค่าเช่าบ้าน/ที่ดิน ที่จ่ายอยู่ต่อเดือน (บาท)</label>
+              <input type="text" id="rvb-monthly-rent" value="15,000" oninput="formatInputCurrency(this); calculateRentVsBuy();">
+            </div>
+            <div class="calc-form-group">
+              <label>ระยะเวลาเปรียบเทียบ (ปี)</label>
+              <select id="rvb-years" onchange="calculateRentVsBuy()">
+                <option value="10">10 ปี</option>
+                <option value="15">15 ปี</option>
+                <option value="20" selected>20 ปี</option>
+                <option value="30">30 ปี</option>
+              </select>
+            </div>
+            <div class="calc-form-group">
+              <label>ประมาณการค่างวดผ่อนบ้านต่อเดือน (บาท)</label>
+              <input type="text" id="rvb-monthly-mortgage" value="16,500" oninput="formatInputCurrency(this); calculateRentVsBuy();">
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:12px;">RENT VS BUY COMPARISON</span>
+              
+              <div class="calc-result-item" style="background:rgba(128,0,32,0.15); border:1px solid rgba(128,0,32,0.4); padding:15px; border-radius:10px; margin-bottom:15px;">
+                <span style="color:#ff8080;">🔴 กรณี "จ่ายค่าเช่าต่อไป" (เสียเงินฟรีโดยไม่ได้ทรัพย์สิน):</span>
+                <h3 id="res-rvb-total-rent" style="color:#ff4d4d; font-size:1.8rem; margin-top:5px;">฿3,600,000</h3>
+                <small style="color:var(--text-muted);">กรรมสิทธิ์ทรัพย์สินเมื่อครบสัญญา: <strong>0 บาท</strong></small>
+              </div>
+
+              <div class="calc-result-item" style="background:rgba(212,175,55,0.15); border:1px solid var(--gold-border); padding:15px; border-radius:10px; border-bottom:none;">
+                <span style="color:var(--gold-light);">🟢 กรณี "เปลี่ยนมาผ่อนบ้านและที่ดิน" กับ รสินทรา:</span>
+                <h3 id="res-rvb-total-mortgage" style="color:var(--gold-primary); font-size:1.8rem; margin-top:5px;">฿3,960,000</h3>
+                <small style="color:#fff;">กรรมสิทธิ์ทรัพย์สินเมื่อครบสัญญา: <strong style="color:var(--gold-light); font-size:1.05rem;">ได้บ้านและที่ดิน 100% (มีมูลค่าเพิ่มขึ้น)</strong></small>
+              </div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:15px; border-radius:10px; margin-top:15px; font-size:0.9rem; color:#ddd; line-height:1.6;">
+              <i class="fas fa-shield-halved" style="color:var(--gold-primary);"></i> <strong>สรุปผลลัพธ์:</strong> <span id="res-rvb-summary">ค่างวดผ่อนบ้านใกล้เคียงกับค่าเช่า แต่ทุกงวดที่คุณผ่อนคือการสร้างกรรมสิทธิ์สะสมมรดกให้ตัวเอง!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Bank Loan Mortgage Calculator -->
+        <div class="calc-grid" id="tab-mortgage">
+          <div>
+            <h3 style="color:#fff; font-size:1.4rem; margin-bottom:20px;">ระบุข้อมูลสินเชื่อกู้ซื้อที่ดิน/บ้าน</h3>
+            <div class="calc-form-group">
+              <label>วงเงินกู้ (บาท)</label>
+              <input type="text" id="loan-amount" value="10,000,000" oninput="formatInputCurrency(this); calculateMortgage();">
+            </div>
+            <div class="calc-form-group">
+              <label>อัตราดอกเบี้ยต่อปี (% ต่อปี)</label>
+              <input type="number" id="interest-rate" value="5.5" step="0.1" oninput="calculateMortgage()">
+            </div>
+            <div class="calc-form-group">
+              <label>ระยะเวลากู้ (ปี)</label>
+              <select id="loan-term" onchange="calculateMortgage()">
+                <option value="10">10 ปี (120 งวด)</option>
+                <option value="15">15 ปี (180 งวด)</option>
+                <option value="20">20 ปี (240 งวด)</option>
+                <option value="25">25 ปี (300 งวด)</option>
+                <option value="30" selected>30 ปี (360 งวด)</option>
+              </select>
+            </div>
+            <button class="btn-gold" onclick="calculateMortgage()" style="width:100%; justify-content:center; margin-top:10px;">
+              <i class="fas fa-calculator"></i> คำนวณยอดผ่อนชำระ
+            </button>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:10px;">ESTIMATED MONTHLY PAYMENT</span>
+              <div class="calc-result-item">
+                <span>ค่างวดผ่อนชำระต่อเดือน</span>
+                <h3 id="res-monthly-pay">฿0</h3>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>เงินต้นรวม:</span>
+                <strong id="res-total-principal" style="color:var(--text-dark);">฿0</strong>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>ดอกเบี้ยรวมตลอดสัญญา:</span>
+                <strong id="res-total-interest" style="color:var(--gold-primary);">฿0</strong>
+              </div>
+              <div class="calc-breakdown-row total">
+                <span>รวมยอดต้องชำระทั้งหมด:</span>
+                <strong id="res-total-payable" style="color:var(--red-bright);">฿0</strong>
+              </div>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.8rem; margin-top:20px; text-align:center;">
+              *คำนวณดอกเบี้ยแบบลดต้นลดดอก (Effective Rate)
+            </p>
+          </div>
+
+          <!-- Amortization Schedule Table Section -->
+          <div style="grid-column: span 2; margin-top:30px; border-top:1px solid rgba(184,134,11,0.2); padding-top:25px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h4 style="font-size:1.2rem; color:var(--text-dark);">📊 ตารางผ่อนชำระสินเชื่อธนาคารแบบลดต้นลดดอก (ทุกงวด)</h4>
+                <p style="color:var(--text-muted); font-size:0.88rem;">แสดงการตัดเงินต้น ดอกเบี้ย และยอดเงินต้นคงเหลือในแต่ละงวด</p>
+              </div>
+              <button onclick="downloadMortgageCSV()" class="btn-outline-gold" style="padding:8px 18px; font-size:0.85rem;">
+                <i class="fas fa-file-excel"></i> ดาวน์โหลดตารางผ่อนชำระ (Excel/CSV)
+              </button>
+            </div>
+
+            <div style="max-height:380px; overflow-y:auto; border:1px solid var(--gold-border); border-radius:10px; background:#ffffff;">
+              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.9rem;">
+                <thead style="position:sticky; top:0; background:var(--bg-secondary); border-bottom:2px solid var(--gold-border); color:var(--text-dark);">
+                  <tr>
+                    <th style="padding:12px 15px;">งวดที่</th>
+                    <th style="padding:12px 15px;">ค่างวด (บาท)</th>
+                    <th style="padding:12px 15px; color:var(--red-accent);">ดอกเบี้ย (บาท)</th>
+                    <th style="padding:12px 15px; color:var(--gold-primary);">เงินต้นที่ชำระ (บาท)</th>
+                    <th style="padding:12px 15px;">เงินต้นคงเหลือ (บาท)</th>
+                  </tr>
+                </thead>
+                <tbody id="mortgage-schedule-tbody">
+                  <!-- Generated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Rental Yield Calculator (Advanced Dual Mode) -->
+        <div id="tab-yield" style="display:none;">
+          
+          <!-- Mode Switcher -->
+          <div style="display:flex; gap:15px; margin-bottom:25px; background:rgba(255,255,255,0.03); padding:8px; border-radius:30px; width:fit-content; border:1px solid rgba(212,175,55,0.2);">
+            <button id="mode-btn-yield" class="btn-gold" style="padding:8px 20px; font-size:0.9rem;" onclick="switchYieldMode('calc-yield')">
+              <i class="fas fa-percentage"></i> 1. คำนวณหา % Rental Yield และระยะคืนทุน
+            </button>
+            <button id="mode-btn-price" class="btn-outline-gold" style="padding:8px 20px; font-size:0.9rem;" onclick="switchYieldMode('calc-price')">
+              <i class="fas fa-coins"></i> 2. คำนวณหาราคาซื้อสูงสุดที่เหมาะสม
+            </button>
+          </div>
+
+          <!-- Sub-mode 1: Calculate Yield (%) & Payback Period -->
+          <div class="calc-grid" id="yield-mode-1">
+            <div>
+              <h3 style="color:#fff; font-size:1.3rem; margin-bottom:20px;">คำนวณอัตราผลตอบแทนจากการปล่อยเช่า</h3>
+              <div class="calc-form-group">
+                <label>ราคาซื้อขายที่ดินพร้อมสิ่งปลูกสร้าง (บาท)</label>
+                <input type="text" id="yield-prop-price" value="2,000,000" oninput="formatInputCurrency(this); calculateYield();">
+              </div>
+              <div class="calc-form-group">
+                <label>ค่าเช่าคาดการณ์ต่อเดือน (บาท)</label>
+                <input type="text" id="yield-monthly-rent" value="15,000" oninput="formatInputCurrency(this); calculateYield();">
+              </div>
+              <div class="calc-form-group">
+                <label>ค่าใช้จ่าย/ค่าส่วนกลาง/ซ่อมแซม ต่อปี (บาท) <small style="color:var(--text-muted);">(ถ้ามี)</small></label>
+                <input type="text" id="yield-annual-exp" value="0" oninput="formatInputCurrency(this); calculateYield();">
+              </div>
+            </div>
+
+            <div class="calc-result-box">
+              <div>
+                <span class="red-tag" style="margin-bottom:12px;">RENTAL YIELD METRICS</span>
+                
+                <div class="calc-result-item">
+                  <span>Gross Rental Yield (ขั้นต้นก่อนหักค่าใช้จ่าย)</span>
+                  <h3 id="res-gross-yield" style="font-size:2.2rem;">0.00 %</h3>
+                  <div id="res-yield-badge" style="margin-top:8px; display:inline-block; padding:4px 12px; border-radius:15px; font-size:0.85rem; font-weight:600;">
+                    --
+                  </div>
+                </div>
+
+                <div class="calc-result-item" style="border-bottom:none;">
+                  <span>Net Rental Yield (สุทธิหลังหักค่าใช้จ่าย)</span>
+                  <h3 id="res-net-yield" style="color:var(--gold-light); font-size:1.8rem;">0.00 %</h3>
+                </div>
+
+                <div class="calc-breakdown-row">
+                  <span>รายได้ค่าเช่ารวมต่อปี (12 เดือน):</span>
+                  <strong id="res-annual-income" style="color:#fff;">฿180,000</strong>
+                </div>
+
+                <div class="calc-breakdown-row total">
+                  <span>ระยะเวลาคืนทุนโดยประมาณ (Payback Period):</span>
+                  <strong id="res-payback-years" style="color:var(--gold-primary); font-size:1.2rem;">0 ปี</strong>
+                </div>
+              </div>
+
+              <!-- Rating Scale Indicator -->
+              <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:12px; border-radius:10px; margin-top:15px; font-size:0.8rem; color:var(--text-muted);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                  <span>เกณฑ์ประเมิน Yield:</span>
+                  <span>3-5%: ค่อนข้างต่ำ | 5-7%: เกณฑ์ดี | 7-9%+: ดีมาก</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-mode 2: Calculate Target Purchase Price -->
+          <div class="calc-grid" id="yield-mode-2" style="display:none;">
+            <div>
+              <h3 style="color:#fff; font-size:1.3rem; margin-bottom:20px;">คำนวณหาราคาซื้อสูงสุดตาม % Yield ที่ต้องการ</h3>
+              <div class="calc-form-group">
+                <label>ค่าเช่าคาดการณ์ต่อเดือน (บาท)</label>
+                <input type="text" id="target-monthly-rent" value="15,000" oninput="formatInputCurrency(this); calculateTargetPurchasePrice();">
+              </div>
+              <div class="calc-form-group">
+                <label>อัตรา Yield ที่ต้องการ (% ต่อปี)</label>
+                <input type="number" id="target-yield-pct" value="9" step="0.5" oninput="calculateTargetPurchasePrice()">
+              </div>
+            </div>
+
+            <div class="calc-result-box">
+              <div>
+                <span class="red-tag" style="margin-bottom:12px;">TARGET PURCHASE PRICE</span>
+                
+                <div class="calc-result-item" style="border-bottom:none;">
+                  <span>ราคาซื้อสูงสุดที่ควรจ่าย (Max Purchase Price)</span>
+                  <h3 id="res-target-max-price" style="color:var(--gold-primary); font-size:2.4rem;">฿2,000,000</h3>
+                </div>
+
+                <div class="calc-breakdown-row">
+                  <span>รายได้ค่าเช่ารวมต่อปี (12 เดือน):</span>
+                  <strong id="res-target-annual-rent" style="color:#fff;">฿180,000</strong>
+                </div>
+
+                <div class="calc-breakdown-row total">
+                  <span>ระยะเวลาคืนทุนโดยประมาณ:</span>
+                  <strong id="res-target-payback" style="color:var(--gold-light); font-size:1.2rem;">11.1 ปี</strong>
+                </div>
+              </div>
+
+              <div style="background:rgba(212,175,55,0.08); border:1px solid var(--gold-border); padding:15px; border-radius:10px; margin-top:15px; font-size:0.85rem; color:#ddd; line-height:1.6;">
+                <i class="fas fa-lightbulb" style="color:var(--gold-primary);"></i> <strong>สรุปคำแนะนำ:</strong> <span id="res-target-summary">หากซื้อไม่เกิน 2,000,000 บาท และปล่อยเช่าได้ 15,000 บาท/เดือน จะได้ผลตอบแทนจากค่าเช่า 9% ต่อปี</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tab 3: Land Department Transfer Fee Calculator -->
+        <div class="calc-grid" id="tab-transfer" style="display:none;">
+          <div>
+            <h3 style="color:#fff; font-size:1.4rem; margin-bottom:20px;">ระบุข้อมูลประเมินและราคาซื้อขายกรมที่ดิน</h3>
+            <div class="calc-form-group">
+              <label>ราคาประเมินจากกรมที่ดิน (บาท)</label>
+              <input type="text" id="trans-appraised" value="20,000,000" oninput="formatInputCurrency(this); calculateTransferFee();">
+            </div>
+            <div class="calc-form-group">
+              <label>ราคาซื้อขายจริงตามสัญญา (บาท)</label>
+              <input type="text" id="trans-actual" value="22,000,000" oninput="formatInputCurrency(this); calculateTransferFee();">
+            </div>
+            <div class="calc-form-group">
+              <label>ระยะเวลาที่ถือครองอสังหาริมทรัพย์ (ปี)</label>
+              <select id="trans-years" onchange="calculateTransferFee()">
+                <option value="1">1 ปี</option>
+                <option value="2">2 ปี</option>
+                <option value="3">3 ปี</option>
+                <option value="4">4 ปี</option>
+                <option value="5" selected>5 ปีขึ้นไป (หรือมีชื่อในทะเบียนบ้านเกิน 1 ปี)</option>
+              </select>
+            </div>
+            <div class="calc-form-group" style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+              <input type="checkbox" id="trans-business-tax" style="width:auto;" onchange="calculateTransferFee()">
+              <label for="trans-business-tax" style="margin-bottom:0; cursor:pointer;">เสียภาษีธุรกิจเฉพาะ 3.3% (กรณีถือครองน้อยกว่า 5 ปี และไม่มีชื่อในทะเบียนบ้าน)</label>
+            </div>
+            <button class="btn-red" onclick="calculateTransferFee()" style="width:100%; justify-content:center; margin-top:15px;">
+              <i class="fas fa-file-invoice-dollar"></i> คำนวณภาระค่าโอนกรมที่ดิน
+            </button>
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span class="red-tag" style="margin-bottom:10px;">ESTIMATED LAND DEPT FEES</span>
+              <div class="calc-breakdown-row">
+                <span>1. ค่าธรรมเนียมการโอน (2%):</span>
+                <strong id="res-trans-fee" style="color:#fff;">฿0</strong>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>2. ค่าอากรแสตมป์ (0.5%) / ธุรกิจเฉพาะ (3.3%):</span>
+                <strong id="res-stamp-tax" style="color:var(--gold-primary);">฿0</strong>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>3. ภาษีเงินได้หัก ณ ที่จ่าย (Withholding Tax):</span>
+                <strong id="res-withholding-tax" style="color:#fff;">฿0</strong>
+              </div>
+              <div class="calc-result-item" style="border-bottom:none; margin-top:15px;">
+                <span>รวมภาระค่าใช้จ่ายวันโอน ณ กรมที่ดิน:</span>
+                <h3 id="res-total-transfer-cost" style="color:var(--gold-light); font-size:1.8rem;">฿0</h3>
+              </div>
+              <div class="calc-breakdown-row total">
+                <span>กรณีแบ่งจ่ายคนละครึ่ง (ผู้ซื้อ 50% / ผู้ขาย 50%):</span>
+                <strong id="res-half-split" style="color:var(--gold-primary);">฿0 / ฝ่าย</strong>
+              </div>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.8rem; margin-top:20px; text-align:center;">
+              *หมายเหตุ: อ้างอิงตามหลักเกณฑ์ของกรมที่ดิน การตกลงภาระค่าใช้จ่ายขึ้นอยู่กับข้อตกลงในสัญญาระหว่างผู้ซื้อและผู้ขาย
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">RASINTRA<span>.</span></div>
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="calculators.html">เครื่องมือคำนวณสินเชื่อ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณ</h4>
+          <ul>
+            <li><a href="#" onclick="switchTab('mortgage')">คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="#" onclick="switchTab('yield')">คำนวณ Yeild นักลงทุน</a></li>
+            <li><a href="#" onclick="switchTab('transfer')">คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function switchTab(tabName) {
+      // Hide all tabs
+      const tabRvb = document.getElementById('tab-rent-vs-buy');
+      const tabMortgage = document.getElementById('tab-mortgage');
+      const tabYield = document.getElementById('tab-yield');
+      const tabTransfer = document.getElementById('tab-transfer');
+
+      if (tabRvb) tabRvb.style.display = 'none';
+      if (tabMortgage) tabMortgage.style.display = 'none';
+      if (tabYield) tabYield.style.display = 'none';
+      if (tabTransfer) tabTransfer.style.display = 'none';
+
+      // Remove active class
+      document.getElementById('btn-tab-rent-vs-buy').classList.remove('active');
+      document.getElementById('btn-tab-mortgage').classList.remove('active');
+      document.getElementById('btn-tab-yield').classList.remove('active');
+      document.getElementById('btn-tab-transfer').classList.remove('active');
+
+      if (tabName === 'mortgage') {
+        tabMortgage.style.display = 'grid';
+        document.getElementById('btn-tab-mortgage').classList.add('active');
+        calculateMortgage();
+      } else if (tabName === 'yield') {
+        tabYield.style.display = 'block';
+        document.getElementById('btn-tab-yield').classList.add('active');
+        calculateYield();
+      } else if (tabName === 'transfer') {
+        tabTransfer.style.display = 'grid';
+        document.getElementById('btn-tab-transfer').classList.add('active');
+        calculateTransferFee();
+      } else {
+        tabRvb.style.display = 'grid';
+        document.getElementById('btn-tab-rent-vs-buy').classList.add('active');
+        calculateRentVsBuy();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tabParam = urlParams.get('tab');
+      if (tabParam) {
+        switchTab(tabParam);
+      } else {
+        switchTab('rent-vs-buy');
+      }
+    });
+  </script>
+</body>
+</html>
