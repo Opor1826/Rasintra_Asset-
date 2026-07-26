@@ -3,9 +3,53 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile menu toggle if applicable
+  // Mobile menu toggle & modal listeners
+  initMobileNav();
   initModalListeners();
 });
+
+function initMobileNav() {
+  const toggleBtn = document.querySelector('.mobile-menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  const dropdowns = document.querySelectorAll('.nav-links .dropdown');
+
+  if (toggleBtn && navLinks) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle('active');
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        if (navLinks.classList.contains('active')) {
+          icon.className = 'fas fa-times';
+        } else {
+          icon.className = 'fas fa-bars';
+        }
+      }
+    });
+
+    // Close menu on clicking outside
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !toggleBtn.contains(e.target)) {
+        navLinks.classList.remove('active');
+        const icon = toggleBtn.querySelector('i');
+        if (icon) icon.className = 'fas fa-bars';
+      }
+    });
+  }
+
+  // Handle dropdown toggle on mobile touch
+  dropdowns.forEach(dropdown => {
+    const link = dropdown.querySelector('a');
+    if (link) {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900) {
+          e.preventDefault();
+          dropdown.classList.toggle('active');
+        }
+      });
+    }
+  });
+}
 
 // Format numbers into 1,xxx,xxx Baht format
 function formatCurrency(amount) {
@@ -64,9 +108,63 @@ function initModalListeners() {
 
 function closeModal() {
   const modalOverlay = document.getElementById('modal-overlay');
-  if (modalOverlay) {
-    modalOverlay.classList.remove('active');
+  if (modalOverlay) modalOverlay.classList.remove('active');
+}
+
+function openArticleModal(articleId) {
+  if (typeof RASINTRA_ARTICLES === 'undefined') return;
+  const article = RASINTRA_ARTICLES.find(a => a.id === articleId);
+  if (!article) return;
+
+  const modalBody = document.getElementById('modal-body-content');
+  const modalOverlay = document.getElementById('modal-overlay');
+
+  if (modalBody && modalOverlay) {
+    modalBody.innerHTML = `
+      <div style="padding:10px;">
+        <span style="color:var(--gold-primary); font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">${article.category}</span>
+        <h2 style="font-size:1.6rem; color:#1a1a1d; margin:8px 0 15px; line-height:1.4;">${article.title}</h2>
+        <div style="display:flex; align-items:center; gap:15px; color:#888; font-size:0.85rem; margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:12px;">
+          <span><i class="far fa-calendar-alt" style="color:var(--gold-primary);"></i> ${article.date}</span>
+          <span><i class="far fa-clock" style="color:var(--gold-primary);"></i> อ่าน 3 นาที</span>
+        </div>
+        <div style="width:100%; height:280px; border-radius:12px; overflow:hidden; margin-bottom:20px;">
+          <img src="${article.image}" alt="${article.title}" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="color:#444; font-size:0.98rem; line-height:1.8;" class="article-modal-body">
+          ${article.content}
+        </div>
+        <div style="margin-top:30px; padding-top:20px; border-top:1px solid #eee; text-align:center;">
+          <a href="contact.html" class="btn-red" style="padding:12px 28px; font-size:0.95rem; text-decoration:none;">
+            <i class="fab fa-line"></i> ปรึกษาผู้เชี่ยวชาญ Rasintra ฟรี
+          </a>
+        </div>
+      </div>
+    `;
+    modalOverlay.classList.add('active');
   }
+}
+
+function renderArticlesPage() {
+  const container = document.getElementById('articles-grid-container');
+  if (!container || typeof RASINTRA_ARTICLES === 'undefined') return;
+
+  container.innerHTML = RASINTRA_ARTICLES.map(art => `
+    <article class="card" onclick="openArticleModal('${art.id}')" style="background:#ffffff; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.04); cursor:pointer; transition:transform 0.3s ease, box-shadow 0.3s ease;">
+      <div style="height:200px; overflow:hidden; position:relative;">
+        <img src="${art.image}" alt="${art.title}" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;">
+        <span style="position:absolute; top:12px; left:12px; background:rgba(26,26,29,0.85); color:var(--gold-primary); font-size:0.75rem; padding:4px 10px; border-radius:20px; backdrop-filter:blur(4px);">${art.category}</span>
+      </div>
+      <div style="padding:22px;">
+        <h3 style="font-size:1.15rem; margin:0 0 10px; color:#1a1a1d; line-height:1.4;">${art.title}</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.6; margin-bottom:15px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${art.summary}</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #f0f0f0; padding-top:12px; margin-top:10px;">
+          <span style="color:#888; font-size:0.8rem;"><i class="far fa-calendar-alt"></i> ${art.date}</span>
+          <span style="color:var(--gold-primary); font-weight:600; font-size:0.85rem;">อ่านต่อ <i class="fas fa-chevron-right" style="font-size:0.75rem;"></i></span>
+        </div>
+      </div>
+    </article>
+  `).join('');
 }
 
 // Open Land Detail Modal

@@ -13,13 +13,15 @@
   <header>
     <nav class="navbar">
       <a href="index.html" class="logo">
-        <div class="logo-icon">R</div>
-        <div class="logo-text">RASINTRA<span>.</span></div>
+        <img src="Images/Logo_Png.png" alt="Rasintra Logo" class="logo-img">
       </a>
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
       <ul class="nav-links">
-        <li><a href="index.html">หน้าแรก (Home)</a></li>
-        <li><a href="land.html" class="active">ที่ดิน (Land Properties)</a></li>
-        <li><a href="houses.html">แบบบ้าน (House Designs)</a></li>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="land.html" class="active">ที่ดิน</a></li>
+        <li><a href="houses.html">แบบบ้าน</a></li>
         <li class="dropdown">
           <a href="calculators.html">คำนวณสินเชื่อ <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
           <ul class="dropdown-menu">
@@ -28,6 +30,7 @@
             <li><a href="calculators.html?tab=transfer"><i class="fas fa-file-invoice-dollar" style="color:var(--gold-primary);"></i> คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
           </ul>
         </li>
+        <li><a href="articles.html">บทความ</a></li>
         <li><a href="about.html">เกี่ยวกับเรา</a></li>
         <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
       </ul>
@@ -35,19 +38,18 @@
   </header>
 
   <section style="padding:140px 0 90px; background:var(--bg-primary);">
-    <div class="container" id="land-detail-content">
-      <!-- Rendered dynamically by script -->
+    <div class="container" id="land-detail-container">
+      <!-- Dynamic details rendered by JavaScript -->
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
     <div class="container">
-      <div class="footer-content">
+      <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo">
-            <div class="logo-icon">R</div>
-            <div class="logo-text">RASINTRA<span>.</span></div>
+            <img src="Images/Logo.jpg" alt="Rasintra Logo" class="logo-img">
           </a>
           <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
         </div>
@@ -57,6 +59,7 @@
             <li><a href="index.html">หน้าแรก</a></li>
             <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
             <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="articles.html">บทความ</a></li>
             <li><a href="calculators.html">เครื่องมือคำนวณสินเชื่อ</a></li>
           </ul>
         </div>

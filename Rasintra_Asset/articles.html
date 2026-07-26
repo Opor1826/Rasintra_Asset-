@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทความและสาระน่ารู้ - Rasintra Luxury Real Estate</title>
+  <meta name="description" content="บทความน่ารู้เรื่องการเลือกซื้อที่ดิน การสร้างบ้านหรู เทคนิคการกู้สินเชื่อ และการลงทุนอสังหาริมทรัพย์">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <img src="Images/Logo_Png.png" alt="Rasintra Logo" class="logo-img">
+      </a>
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="land.html">ที่ดิน</a></li>
+        <li><a href="houses.html">แบบบ้าน</a></li>
+        <li class="dropdown">
+          <a href="#">ระบบคำนวณการเงิน <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="calc-mortgage.html" target="_blank"><i class="fas fa-university" style="color:var(--gold-primary);"></i> คำนวณผ่อนธนาคาร (ลดต้นลดดอก)</a></li>
+            <li><a href="calc-yield.html" target="_blank"><i class="fas fa-chart-line" style="color:var(--gold-primary);"></i> คำนวณ Yield สำหรับนักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank"><i class="fas fa-landmark" style="color:var(--gold-primary);"></i> คำนวณค่าโอนอ้างอิงกรมที่ดิน</a></li>
+          </ul>
+        </li>
+        <li><a href="articles.html" class="active">บทความ</a></li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="contact.html" class="btn-contact-nav">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="red-tag" style="margin-bottom:15px;">ARTICLES & INSIGHTS</span>
+      <h1>บทความและสาระน่ารู้</h1>
+      <p>คลังความรู้ เทคนิคการเลือกซื้อที่ดิน แนวทางการสร้างบ้านหรู และการลงทุนอสังหาริมทรัพย์ระดับพรีเมียม</p>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <section style="padding:60px 0 90px; background:var(--bg-primary);">
+    <div class="container">
+      <div class="grid-3" id="articles-grid-container" style="gap:30px;">
+        <!-- Dynamic articles loaded via script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Container for Popup Article Reading -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container" style="max-width:750px;">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div id="modal-body-content">
+        <!-- Dynamic article content via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="Images/Logo.jpg" alt="Rasintra Logo" class="logo-img">
+          </a>
+          <p>Rasintra (รสินทรา) ผู้เชี่ยวชาญการนำเสนอขายที่ดินเปล่าศักยภาพสูงพร้อมแบบบ้านระดับ Luxury เพื่อการอยู่อาศัยและการลงทุนในอนาคต</p>
+        </div>
+        <div class="footer-col">
+          <h4>เมนูแนะนำ</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="land.html">รายการที่ดินทำเลศักยภาพ</a></li>
+            <li><a href="houses.html">แบบบ้านหรูหรา</a></li>
+            <li><a href="articles.html">บทความ</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ระบบคำนวณการเงิน</h4>
+          <ul>
+            <li><a href="calc-mortgage.html" target="_blank">คำนวณผ่อนธนาคาร</a></li>
+            <li><a href="calc-yield.html" target="_blank">คำนวณ Yield นักลงทุน</a></li>
+            <li><a href="calc-transfer.html" target="_blank">คำนวณค่าโอนกรมที่ดิน</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:var(--gold-primary);"></i> 064-1794415</p>
+          <p style="color:#ffffff; font-size:0.95rem; margin-bottom:10px;"><i class="fab fa-line" style="color:var(--gold-primary);"></i> @RASINTHRA</p>
+          <p style="color:#ffffff; font-size:0.95rem;"><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> rasinthraasset@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rasintra Luxury Land & Villa Solutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderArticlesPage();
+    });
+  </script>
+</body>
+</html>
